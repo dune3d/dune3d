@@ -236,7 +236,8 @@ void Editor::on_export_paths(const ActionConnection &conn)
             auto group_filter = [this, action](const Group &group) {
                 if (m_core.get_current_group() == group.m_uuid)
                     return true;
-                if (any_of(action, ActionID::EXPORT_PATHS_IN_CURRENT_GROUP, ActionID::EXPORT_DXF_CURRENT_GROUP, ActionID::EXPORT_DXF_SKETCH_CURRENT_GROUP))
+                if (any_of(action, ActionID::EXPORT_PATHS_IN_CURRENT_GROUP, ActionID::EXPORT_DXF_CURRENT_GROUP,
+                           ActionID::EXPORT_DXF_SKETCH_CURRENT_GROUP))
                     return false;
                 auto &body_group = group.find_body(m_core.get_current_document()).group;
                 auto &doc_view = get_current_document_view();
