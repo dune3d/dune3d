@@ -18,8 +18,15 @@ public:
     {
         if (m_writer.openFailed())
             throw std::runtime_error("couldn't open file for writing");
+    }
 
+    virtual void write_header()
+    {
         m_dxf.writeHeader(m_writer);
+        m_writer.sectionEnd();
+
+        m_writer.sectionTables();
+        write_tables();
         m_writer.sectionEnd();
 
         m_writer.sectionEntities();
@@ -35,7 +42,7 @@ public:
         std::invoke(f, m_dxf, m_writer, Td(std::forward<Args>(args)...));
     }
 
-    ~DxfWrapper()
+    virtual ~DxfWrapper()
     {
         m_writer.sectionEnd();
         m_dxf.writeObjects(m_writer);
@@ -44,7 +51,11 @@ public:
         m_writer.close();
     }
 
-private:
+protected:
+    virtual void write_tables()
+    {
+    }
+
     DL_Dxf m_dxf;
     DL_WriterA m_writer;
 };
@@ -61,6 +72,7 @@ void export_dxf_paths(const std::filesystem::path &filename, const Document &doc
         return;
 
     DxfWrapper dxf(filename);
+    dxf.write_header();
 
     for (const auto &path : paths.paths) {
         if (auto rad = dynamic_cast<const IEntityRadius *>(&path.front().second.entity); rad && path.size() == 1) {
