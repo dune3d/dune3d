@@ -279,7 +279,7 @@ const std::map<ActionToolID, ActionCatalogItem> action_catalog = {
         {ToolID::SET_MEASUREMENT, {"Convert to measurement", ActionGroup::UNKNOWN, ActionCatalogItem::FLAGS_DEFAULT}},
         {ToolID::UNSET_MEASUREMENT, {"Convert to constraint", ActionGroup::UNKNOWN, ActionCatalogItem::FLAGS_DEFAULT}},
         {ActionID::EXPORT_DXF_CURRENT_GROUP,
-         {"Export DXF from current group", ActionGroup::UNKNOWN, ActionCatalogItem::FLAGS_DEFAULT}},
+         {"Export paths as DXF from current group", ActionGroup::UNKNOWN, ActionCatalogItem::FLAGS_DEFAULT}},
         {ActionID::TOGGLE_IRRELEVANT_WORKPLANES,
          {"Toggle irrelevant workplanes", ActionGroup::UNKNOWN, ActionCatalogItem::FLAGS_IN_TOOL}},
         {ToolID::CONVERT_TO_POINT_ON_LINE_CONSTRAINT,
