@@ -24,6 +24,7 @@ enum class ActionGroup {
     GROUP,
     VIEW,
     CLIPBOARD,
+    EXPORT,
 };
 
 enum class ActionSource {
