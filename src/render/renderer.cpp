@@ -294,7 +294,7 @@ void Renderer::visit(const EntityArc2D &arc)
     {
         ArcDiscretizer ad{arc};
 
-        glm ::dvec2 p0, p1;
+        glm::dvec2 p0, p1;
         while (ad.next(p0, p1)) {
             m_ca.add_selectable(m_ca.draw_line(wrkpl.transform(p0), wrkpl.transform(p1)),
                                 SelectableRef{SelectableRef::Type::ENTITY, arc.m_uuid, 0});

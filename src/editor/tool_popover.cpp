@@ -285,7 +285,7 @@ ToolPopover::ToolPopover() : Gtk::Popover()
 
             auto text_expr =
                     Gtk::PropertyExpression<Glib::RefPtr<Glib::ObjectBase>>::create(Gtk::ListItem::get_type(), "item");
-            auto keys_expr = Gtk::PropertyExpression<Glib::ustring>::create(ActionItem ::get_type(), text_expr, "keys");
+            auto keys_expr = Gtk::PropertyExpression<Glib::ustring>::create(ActionItem::get_type(), text_expr, "keys");
             keys_expr->bind(label->property_label(), li);
         });
 

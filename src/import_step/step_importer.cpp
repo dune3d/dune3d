@@ -524,7 +524,7 @@ std::shared_ptr<const Shapes> import_shapes(const std::filesystem::path &filenam
     STEPImporter importer(filename);
     if (!importer.is_loaded())
         return {};
-    auto shapes = std ::make_shared<Shapes>();
+    auto shapes = std::make_shared<Shapes>();
     shapes->shapes = importer.get_shapes();
     return shapes;
 }

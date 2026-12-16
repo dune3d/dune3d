@@ -26,11 +26,11 @@ public:
     }
 
     template <typename Td, typename... Args>
-    void write(void (DL_Dxf ::*f)(DL_WriterA &, const Td &, const DL_Attributes &), Args &&...args)
+    void write(void (DL_Dxf::*f)(DL_WriterA &, const Td &, const DL_Attributes &), Args &&...args)
     {
         std::invoke(f, m_dxf, m_writer, Td(std::forward<Args>(args)...), DL_Attributes{});
     }
-    template <typename Td, typename... Args> void write(void (DL_Dxf ::*f)(DL_WriterA &, const Td &), Args &&...args)
+    template <typename Td, typename... Args> void write(void (DL_Dxf::*f)(DL_WriterA &, const Td &), Args &&...args)
     {
         std::invoke(f, m_dxf, m_writer, Td(std::forward<Args>(args)...));
     }
