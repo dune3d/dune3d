@@ -196,9 +196,10 @@ void Editor::on_export_paths(const ActionConnection &conn)
     const auto action = std::get<ActionID>(conn.id);
 
     auto dialog = Gtk::FileDialog::create();
+    const auto is_dxf = any_of(action, ActionID::EXPORT_DXF_CURRENT_GROUP, ActionID::EXPORT_DXF_SKETCH_CURRENT_GROUP);
 
     std::string suffix = ".svg";
-    if (action == ActionID::EXPORT_DXF_CURRENT_GROUP)
+    if (is_dxf)
         suffix = ".dxf";
 
     if (auto initial_file =
@@ -211,7 +212,7 @@ void Editor::on_export_paths(const ActionConnection &conn)
     auto filters = Gio::ListStore<Gtk::FileFilter>::create();
 
     auto filter_any = Gtk::FileFilter::create();
-    if (action == ActionID::EXPORT_DXF_CURRENT_GROUP) {
+    if (is_dxf) {
         filter_any->set_name("DXF");
         filter_any->add_pattern("*.dxf");
     }
@@ -235,7 +236,7 @@ void Editor::on_export_paths(const ActionConnection &conn)
             auto group_filter = [this, action](const Group &group) {
                 if (m_core.get_current_group() == group.m_uuid)
                     return true;
-                if (any_of(action, ActionID::EXPORT_PATHS_IN_CURRENT_GROUP, ActionID::EXPORT_DXF_CURRENT_GROUP))
+                if (any_of(action, ActionID::EXPORT_PATHS_IN_CURRENT_GROUP, ActionID::EXPORT_DXF_CURRENT_GROUP, ActionID::EXPORT_DXF_SKETCH_CURRENT_GROUP))
                     return false;
                 auto &body_group = group.find_body(m_core.get_current_document()).group;
                 auto &doc_view = get_current_document_view();
@@ -246,6 +247,8 @@ void Editor::on_export_paths(const ActionConnection &conn)
 
             if (action == ActionID::EXPORT_DXF_CURRENT_GROUP)
                 export_dxf_paths(path, m_core.get_current_document(), m_core.get_current_group());
+            else if (action == ActionID::EXPORT_DXF_SKETCH_CURRENT_GROUP)
+                export_dxf_sketch(path, m_core.get_current_document(), m_core.get_current_group());
             else
                 export_paths(path, m_core.get_current_document(), m_core.get_current_group(), group_filter);
             set_export_initial_filename(m_win.get_app().m_user_config, m_core.get_current_idocument_info(),
