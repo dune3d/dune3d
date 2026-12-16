@@ -245,7 +245,7 @@ void Editor::on_export_paths(const ActionConnection &conn)
             };
 
             if (action == ActionID::EXPORT_DXF_CURRENT_GROUP)
-                export_dxf(path, m_core.get_current_document(), m_core.get_current_group());
+                export_dxf_paths(path, m_core.get_current_document(), m_core.get_current_group());
             else
                 export_paths(path, m_core.get_current_document(), m_core.get_current_group(), group_filter);
             set_export_initial_filename(m_win.get_app().m_user_config, m_core.get_current_idocument_info(),

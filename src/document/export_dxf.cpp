@@ -50,7 +50,7 @@ private:
 };
 } // namespace
 
-void export_dxf(const std::filesystem::path &filename, const Document &doc, const UUID &group_uu)
+void export_dxf_paths(const std::filesystem::path &filename, const Document &doc, const UUID &group_uu)
 {
     auto &group = doc.get_group(group_uu);
     if (!group.m_active_wrkpl)

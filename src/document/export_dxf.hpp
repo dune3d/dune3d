@@ -7,5 +7,5 @@
 namespace dune3d {
 class Document;
 class Group;
-void export_dxf(const std::filesystem::path &filename, const Document &doc, const UUID &group_uu);
+void export_dxf_paths(const std::filesystem::path &filename, const Document &doc, const UUID &group_uu);
 } // namespace dune3d
