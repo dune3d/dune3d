@@ -295,6 +295,26 @@ void Editor::init_actions()
             return;
         set_hide_previous_comments(!get_current_workspace_view().m_hide_previous_comments);
     });
+    connect_action(ActionID::HIDE_OTHER_GROUPS_IN_BODY, [this](const auto &conn) {
+        if (!m_core.has_documents())
+            return;
+
+        CanvasUpdater canvas_updater{*this};
+        auto &doc = m_core.get_current_document();
+        auto &group = doc.get_group(m_core.get_current_group());
+        auto body_groups = doc.get_groups_by_body();
+        auto &doc_view = get_current_document_view();
+
+        for (auto &body_group : body_groups) {
+            if (std::ranges::find(body_group.groups, &group) != body_group.groups.end()) {
+                for (const auto &other_group : body_group.groups) {
+                    doc_view.m_group_views[other_group->m_uuid].m_visible = other_group->m_uuid == group.m_uuid;
+                }
+            }
+        }
+
+        m_workspace_browser->update_current_group(get_current_document_views());
+    });
 
     connect_action(ActionID::COPY, [this](const auto &conn) {
         if (auto buf = Buffer::create(m_core.get_current_document(), get_canvas().get_selection(),
@@ -495,6 +515,7 @@ void Editor::update_action_sensitivity(const std::set<SelectableRef> &sel)
     m_action_sensitivity[ActionID::TOGGLE_IRRELEVANT_WORKPLANES] = m_core.has_documents();
     m_action_sensitivity[ActionID::EXPORT_PROJECTION_ALL] = m_core.has_documents();
     m_action_sensitivity[ActionID::TOGGLE_PREVIOUS_COMMENTS] = m_core.has_documents();
+    m_action_sensitivity[ActionID::HIDE_OTHER_GROUPS_IN_BODY] = m_core.has_documents();
     bool has_solid_model = false;
 
     for (const auto [act, group_type] : create_group_action_map) {

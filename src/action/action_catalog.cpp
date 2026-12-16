@@ -326,6 +326,8 @@ const std::map<ActionToolID, ActionCatalogItem> action_catalog = {
         {ToolID::ENTER_COMMENT, {"Enter Comment", ActionGroup::UNKNOWN, ActionCatalogItem::FLAGS_DEFAULT}},
         {ActionID::TOGGLE_PREVIOUS_COMMENTS,
          {"Toggle previous comments", ActionGroup::VIEW, ActionCatalogItem::FLAGS_IN_TOOL}},
+        {ActionID::HIDE_OTHER_GROUPS_IN_BODY,
+         {"Hide other groups in body", ActionGroup::VIEW, ActionCatalogItem::FLAGS_IN_TOOL}},
 };
 
 
@@ -426,6 +428,7 @@ const LutEnumStr<ActionID> action_lut = {
         ACTION_LUT_ITEM(GO_TO_GROUP),
         ACTION_LUT_ITEM(GO_TO_SOURCE_GROUP),
         ACTION_LUT_ITEM(TOGGLE_PREVIOUS_COMMENTS),
+        ACTION_LUT_ITEM(HIDE_OTHER_GROUPS_IN_BODY),
 };
 
 #define TOOL_LUT_ITEM(x) {#x, ToolID::x}

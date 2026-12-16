@@ -90,5 +90,6 @@ enum class ActionID {
     GO_TO_GROUP,
     GO_TO_SOURCE_GROUP,
     TOGGLE_PREVIOUS_COMMENTS,
+    HIDE_OTHER_GROUPS_IN_BODY,
 };
 }
